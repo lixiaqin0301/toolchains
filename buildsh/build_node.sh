@@ -52,3 +52,8 @@ cd "$DESTDIR/usr/lib"
 "$DESTDIR/usr/bin/npm" install -g bash-language-server --allow-remote=all
 "$DESTDIR/usr/bin/npm" install -g markdown-toc --allow-remote=all
 "$DESTDIR/usr/bin/npm" install -g neovim --allow-remote=all
+ts_lsp_ver=$(grep '"version":' "$DESTDIR/usr/lib/node_modules/typescript-language-server/package.json" | awk -F '"' '{print $4}')
+if [[ $ts_lsp_ver == 6.* ]]; then
+    mkdir -p "$DESTDIR/usr/lib/node_modules/typescript-language-server/node_modules"
+    ln -sfn /usr/lib/code-server/lib/vscode/extensions/node_modules/typescript "$DESTDIR/usr/lib/node_modules/typescript-language-server/node_modules/typescript"
+fi
