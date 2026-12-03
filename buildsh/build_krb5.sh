@@ -21,6 +21,9 @@ cd /home/lixq/src
 rm -rf "$name-$ver"
 tar -xf "$srcpath"
 cd "/home/lixq/src/$name-$ver/src"
+sed -e 's/^    X509_EXTENSION \*san_ext;$/    const X509_EXTENSION *san_ext;/' \
+    -e 's/^    X509_NAME \*name;$/    const X509_NAME *name;/'                 \
+    -i plugins/tls/k5tls/openssl.c
 ./configure --prefix="$DESTDIR"/usr
 make -s "-j$(nproc)"
 make -s "-j$(nproc)" install
