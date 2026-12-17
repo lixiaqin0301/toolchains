@@ -138,8 +138,10 @@ return {
       -- squished after toggling neo-tree with <leader>e, etc.).
       { "<leader>dR", function() require("dapui").open({ reset = true }) end, desc = "Reset DAP UI layout" },
     },
-    -- Attach sessions keep only REPL in the bottom pane (dap-ui's default);
-    -- Launch sessions get the console element injected on init.
+    -- Attach sessions and Go keep only REPL in the bottom pane (dap-ui's
+    -- default). Go's delve runs with outputMode = "remote", so program output
+    -- goes to the REPL and the console (output) window would stay empty.
+    -- Other launch sessions get the console element injected on init.
     config = function(_, opts)
       local dap = require("dap")
       local dapui = require("dapui")
@@ -157,11 +159,9 @@ return {
 
       dap.listeners.after.event_initialized["dapui_config"] = function(session)
         dapui.close({})
-        if session.config.request ~= "attach" then
-          -- Launch: re-setup with console, then open (scheduled so the DAP
-          -- terminal buffer exists before dapui renders it).
-          setup(true)
-        end
+        -- Launch (except Go): re-setup with console, then open (scheduled so
+        -- the DAP terminal buffer exists before dapui renders it).
+        setup(session.config.request ~= "attach" and session.config.type ~= "go")
         vim.schedule(function() dapui.open({}) end)
       end
       dap.listeners.before.event_terminated["dapui_config"] = function()
