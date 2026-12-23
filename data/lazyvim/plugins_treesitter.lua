@@ -5,7 +5,7 @@
 -- https://github.com/OWNER/REPO 改写成 file://<BASE>/OWNER/REPO,拼出的
 -- <url>/archive/<rev>.tar.gz 就命中本地镜像里的同名 tarball,后续解压/编译流程原样复用。
 --
--- 镜像布局(用 ts-mirror-fetch.sh 在能上网处填充):
+-- 镜像布局(用 remote_ts_mirror_fetch.sh 在能上网处填充):
 --   <BASE>/OWNER/REPO/archive/<revision>.tar.gz   (就是 github 的 archive tarball 原样)
 --
 -- 仅当本地 tarball 存在时才改写 → 没镜像的 parser 自动回退 github 源,优雅降级。
