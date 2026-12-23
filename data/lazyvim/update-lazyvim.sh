@@ -30,3 +30,4 @@ if [[ -f "$HOME"/.local/share/nvim/lazy/nvim-treesitter/lua/nvim-treesitter/pars
     fi
 fi
 /home/lixq/toolchains/nvim-linux-x86_64/bin/nvim --headless "+Lazy! sync" +qa
+/home/lixq/toolchains/nvim-linux-x86_64/bin/nvim --headless "+lua local ok, err = pcall(function() require('nvim-treesitter').update(nil, { summary = true }):wait() end); if not ok then io.stderr:write('treesitter update failed: ' .. tostring(err) .. '\n'); vim.cmd('cquit 1') end" +qa
