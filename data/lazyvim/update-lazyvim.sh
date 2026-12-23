@@ -36,5 +36,6 @@ fi
 if ! grep -q 'insteadOf = https://github.com/' "$HOME/.gitconfig" 2> /dev/null; then
     /home/lixq/toolchains/nvim-linux-x86_64/bin/nvim --headless "+lua local ok, err = pcall(function() local ts = require('nvim-treesitter'); local dir = require('nvim-treesitter.config').get_install_dir('parser-info'); local langs = vim.tbl_filter(function(l) return vim.uv.fs_stat(vim.fs.joinpath(dir, l .. '.revision')) ~= nil end, ts.get_installed('parsers')); if #langs > 0 then ts.update(langs, { summary = true }):wait() end end); if not ok then io.stderr:write('treesitter update failed: ' .. tostring(err) .. '\n'); vim.cmd('cquit 1') end" +qa
 else
+    /home/lixq/toolchains/data/lazyvim/ts-mirror-fetch.sh
     /home/lixq/toolchains/nvim-linux-x86_64/bin/nvim --headless "+lua local ok, err = pcall(function() vim.cmd('Lazy! load nvim-treesitter'); local ts = require('nvim-treesitter'); local dir = require('nvim-treesitter.config').get_install_dir('parser-info'); local langs = vim.tbl_filter(function(l) return vim.uv.fs_stat(vim.fs.joinpath(dir, l .. '.revision')) ~= nil end, ts.get_installed('parsers')); if #langs > 0 then ts.update(langs, { summary = true }):wait() end end); if not ok then io.stderr:write('treesitter update failed: ' .. tostring(err) .. '\n'); vim.cmd('cquit 1') end" +qa
 fi
