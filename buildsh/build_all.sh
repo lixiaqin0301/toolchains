@@ -60,9 +60,9 @@ if git ls-remote --tags --refs https://github.com/ryanoasis/nerd-fonts.git > /tm
     fi
 fi
 
-echo 0.17.4 > /tmp/rime
+echo 0.18.0 > /tmp/rime
 if git ls-remote --tags --refs https://github.com/rime/weasel.git > /tmp/rime; then
-    if [[ "$(awk -F '/' '{print $NF}' /tmp/rime | grep -oE '^[0-9]+\.([0-9]+\.*)*' | sort -V | tail -1)" != 0.17.4 ]]; then
+    if [[ "$(awk -F '/' '{print $NF}' /tmp/rime | grep -oE '^[0-9]+\.([0-9]+\.*)*' | sort -V | tail -1)" != 0.18.0 ]]; then
         echo "rime 需要更新 https://rime.im/"
     fi
 fi
