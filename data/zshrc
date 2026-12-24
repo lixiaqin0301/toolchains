@@ -12,3 +12,6 @@ elif command -v batcat >/dev/null 2>&1; then
 else
     alias bat="cat"
 fi
+if [[ -x /home/lixq/toolchains/bin/direnv ]]; then
+    eval "$(/home/lixq/toolchains/bin/direnv hook zsh)"
+fi
