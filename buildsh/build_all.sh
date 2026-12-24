@@ -12,7 +12,6 @@ npm update -g --prefix=/usr/local
 /home/lixq/toolchains/data/update-claude.sh
 rm -rf /usr/local/bin/claude
 ln -s /root/.local/share/claude/versions/* /usr/local/bin/claude
-/home/lixq/toolchains/data/reset-claude.sh
 /home/lixq/toolchains/data/lazyvim/update-lazyvim.sh
 
 chrome_appid=$(/mnt/c/Windows/System32/reg.exe query "HKLM\SOFTWARE\WOW6432Node\Google\Update\Clients" /s /f 'Google Chrome' /d | tr -d '\r' | grep -B1 'REG_SZ *Google Chrome$' | sed -n 's/.*Clients\\\({.*}\)$/\1/p')
@@ -72,5 +71,7 @@ if git ls-remote --tags --refs https://github.com/gaboolic/rime-frost.git > /tmp
         echo "Rime Frost 需要更新 https://github.com/gaboolic/rime-frost/releases"
     fi
 fi
+
+/home/lixq/toolchains/data/reset-claude.sh
 
 echo "FINISHED"
