@@ -37,6 +37,11 @@ return {
   opts = function(_, opts)
     -- 安装(build)在 LazyVim 的 config 里触发,opts 在其之前解析,这里改写最稳。
     use_local_mirror()
+    -- Robot Framework 的 parser/queries 也走本地镜像安装
+    opts.ensure_installed = opts.ensure_installed or {}
+    if not vim.tbl_contains(opts.ensure_installed, "robot") then
+      table.insert(opts.ensure_installed, "robot")
+    end
     -- :TSUpdate / reload_parsers 会重读 parsers.lua(恢复 github url),重新套用镜像。
     vim.api.nvim_create_autocmd("User", { pattern = "TSUpdate", callback = use_local_mirror })
     return opts
